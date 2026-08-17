@@ -1,0 +1,37 @@
+#!/bin/bash
+# PhotoWorld first-boot OS prep on Oracle Linux 9. App code + config are rsync'd after.
+# Journal: sudo tail -f /var/log/photoworld-init.log  or  journalctl -u cloud-final
+set -eux
+exec > >(tee -a /var/log/photoworld-init.log) 2>&1
+echo "[pw-init] $(date -u) start"
+
+# 1. Open the OS firewall — OL9 uses firewalld and starts closed on 80/443.
+firewall-cmd --permanent --add-service=http
+firewall-cmd --permanent --add-service=https
+firewall-cmd --reload
+echo "[pw-init] firewalld ready"
+
+# 2. 2 GB swap — 1 GB RAM is tight during pip install.
+if [ ! -f /swapfile ]; then
+  dd if=/dev/zero of=/swapfile bs=1M count=2048
+  chmod 600 /swapfile
+  mkswap /swapfile
+  swapon /swapfile
+  echo '/swapfile none swap sw 0 0' >> /etc/fstab
+fi
+echo "[pw-init] swap ready"
+
+# 3. Base packages + Python 3.11 from OL9 AppStream.
+dnf install -y curl rsync git gcc python3.11 python3.11-devel python3.11-pip
+echo "[pw-init] python 3.11 ready"
+
+# 4. Caddy from COPR — the official caddy team publishes an OL9 build here.
+dnf install -y 'dnf-command(copr)'
+dnf copr enable -y @caddy/caddy epel-9-x86_64
+dnf install -y caddy
+systemctl enable caddy
+echo "[pw-init] caddy ready"
+
+# 5. Prepare /opt/photoworld for rsync.
+install -d -o opc -g opc -m 0755 /opt/photoworld
+echo "[pw-init] $(date -u) done — waiting for rsync from mac"

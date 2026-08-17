@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Env / secrets
+.env
+*.pem
+deploy/terraform/id_ed25519*
+deploy/terraform/terraform.tfvars
+
+# Local storage
+_fake_bucket/
+photoworld.db
+photoworld.db-journal
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# macOS
+.DS_Store
+
+# IDE / personal state
+.idea/
+.remember/
+
+# Agent local state
+state.db
+state.db-journal

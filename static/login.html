@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhotoWorld — Sign in</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="centered">
+<form id="login-form" class="login-card">
+  <h1>PhotoWorld</h1>
+  <p class="muted">Enter your access token to continue.</p>
+  <input id="token" type="password" autocomplete="current-password" placeholder="Access token" required>
+  <button class="btn" type="submit">Sign in</button>
+  <p id="err" class="err" hidden></p>
+</form>
+<script>
+document.getElementById("login-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const token = document.getElementById("token").value;
+  const err = document.getElementById("err");
+  err.hidden = true;
+  const r = await fetch("/login", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ token }),
+  });
+  if (r.ok) location.href = "/";
+  else { err.textContent = "Invalid token."; err.hidden = false; }
+});
+</script>
+</body>
+</html>

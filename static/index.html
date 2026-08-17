@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhotoWorld</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>PhotoWorld</h1>
+  <nav>
+    <button data-tab="gallery" class="active">Gallery</button>
+    <button data-tab="duplicates">Duplicates</button>
+  </nav>
+  <div class="header-right">
+    <span id="sync-badge" class="muted"></span>
+    <button id="signout" class="btn-ghost">Sign out</button>
+  </div>
+</header>
+
+<main>
+  <section id="tab-gallery" class="tab active">
+    <div id="gallery" class="grid"></div>
+    <button id="load-more" class="btn" hidden>Load more</button>
+    <div id="gallery-empty" class="muted" hidden>
+      No photos yet — install the mac agent and pick a folder to sync.
+    </div>
+  </section>
+
+  <section id="tab-duplicates" class="tab">
+    <button id="refresh-dups" class="btn">Refresh</button>
+    <h2>Exact duplicates <span class="muted">(same SHA-256)</span></h2>
+    <div id="dup-exact"></div>
+    <h2>Suspected duplicates <span class="muted">(same size + filename, different bytes)</span></h2>
+    <div id="dup-suspected"></div>
+  </section>
+</main>
+
+<div id="lightbox" class="lightbox" hidden>
+  <img id="lightbox-img" alt="">
+  <button id="lightbox-close" aria-label="Close">&times;</button>
+</div>
+
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

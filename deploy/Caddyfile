@@ -1,0 +1,24 @@
+# PhotoWorld reverse proxy.
+# Two site blocks: HTTP for direct IP access (no cert), HTTPS with Caddy's
+# internal CA for encryption (browser will show a warning — accept once).
+# When you have DNS later, replace both with:
+#   photoworld.example.com {
+#     encode zstd gzip
+#     request_body { max_size 500MB }
+#     reverse_proxy 127.0.0.1:8000 { flush_interval -1 }
+#   }
+
+{
+    # Silence the "no domain in site address" warning; we don't want automatic TLS.
+    auto_https off
+}
+
+:80 {
+    encode zstd gzip
+    request_body {
+        max_size 500MB
+    }
+    reverse_proxy 127.0.0.1:8000 {
+        flush_interval -1
+    }
+}

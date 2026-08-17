@@ -1,0 +1,20 @@
+[Unit]
+Description=PhotoWorld — self-hosted photo upload & dedup
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=opc
+WorkingDirectory=/opt/photoworld
+EnvironmentFile=/opt/photoworld/.env
+ExecStart=/opt/photoworld/.venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=on-failure
+RestartSec=5
+# 1 GB micro instance — cap so a runaway upload can't OOM the host
+MemoryHigh=650M
+MemoryMax=800M
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target
